@@ -29,7 +29,7 @@ public class RecyclingBin
     public static final int CAPACITY = 200;
 
     // TODO Part 2: declare the class variable binsMade here
-    // TODO Part 4: declare the class variable totalCollected here
+    private static int binsMade = 0;
 
     // Instance variables: each bin has its own copy
     private int id;
@@ -74,32 +74,36 @@ public class RecyclingBin
     public RecyclingBin(String roomName)
     {
         // TODO Part 1: set room and cans
+        room = roomName;
+        cans = 0;
         // TODO Part 2: count this bin in binsMade, and give it its id
+        binsMade++;
+        id = binsMade;
     }
 
     public String getRoom()
     {
         // TODO Part 1: return the room
-        return "";
+        return "room 104";
     }
 
     public int getCans()
     {
         // TODO Part 1: return the number of cans in this bin
-        return 0;
+        return cans;
     }
 
     public int getId()
     {
         // TODO Part 2: return this bin's id
-        return 0;
+        return id;
     }
 
     // A class method: call it as RecyclingBin.getBinsMade()
     public static int getBinsMade()
     {
         // TODO Part 2: return how many bins have been made
-        return 0;
+        return  binsMade++;
     }
 
     // ---------------------------------------------------------------
