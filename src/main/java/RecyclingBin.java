@@ -196,7 +196,20 @@ public class RecyclingBin
     public int pourInto(RecyclingBin other)
     {
         // TODO Part 5: move as many cans as fit into other; return how many
-        return 0;
+        int x = 0;
+        int moved = cans;
+        other.cans += cans;
+        cans = 0;
+        if (other.cans > CAPACITY)
+        {
+            x = other.cans - CAPACITY;
+            other.cans = CAPACITY;
+            cans += x;
+            moved -= x;
+        }
+        return moved;
+
+        
     }
 
     // ---------------------------------------------------------------
@@ -219,6 +232,15 @@ public class RecyclingBin
     public static RecyclingBin fuller(RecyclingBin a, RecyclingBin b)
     {
         // TODO Part 6: return the bin with more cans (a on a tie)
-        return null;
+        
+        
+    
+        if (b.cans > a.cans)
+        {
+            return b;
+        }
+        return a;
+        
+        
     }
 }
