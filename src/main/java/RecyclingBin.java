@@ -30,7 +30,7 @@ public class RecyclingBin
 
     // TODO Part 2: declare the class variable binsMade here
     private static int binsMade = 0;
-
+    private static int totalCollected = 0;
     // Instance variables: each bin has its own copy
     private int id;
     private String room;
@@ -39,7 +39,7 @@ public class RecyclingBin
     // ---------------------------------------------------------------
     // PART 1: the constructor and the accessors
     //
-    // A new bin belongs to the room roomName and starts with 0 cans.
+    // A new bin belongs to the room roomName and starts with 0 cans. 
     // Finish getRoom and getCans: each returns one instance variable.
     //
     // Example: new RecyclingBin("Room 104").getRoom()  is "Room 104"
@@ -84,7 +84,7 @@ public class RecyclingBin
     public String getRoom()
     {
         // TODO Part 1: return the room
-        return "room 104";
+        return room;
     }
 
     public int getCans()
@@ -122,7 +122,22 @@ public class RecyclingBin
     public int addCans(int count)
     {
         // TODO Part 3: add the cans that fit; return how many did not
+        int x = 0;
+        if (count <= 0)
+        {
+            return 0;
+        }
+        cans += count;
+        if (cans > CAPACITY)
+        {   
+            x = cans - CAPACITY;
+            cans = CAPACITY;
+            totalCollected += (count - x);
+            return x;
+        }
+        totalCollected += count;    
         return 0;
+        
     }
 
     // ---------------------------------------------------------------
@@ -145,7 +160,8 @@ public class RecyclingBin
     public static int getTotalCollected()
     {
         // TODO Part 4: return the total collected by all bins
-        return 0;
+        
+        return totalCollected;
     }
 
     // ---------------------------------------------------------------
